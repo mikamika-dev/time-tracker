@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>タイムトラッカー</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>タイムトラッカー</h1>
+    
+    <div class="tracker-container">
+        <!-- アクションエリア -->
+        <div class="actions-area">
+            <button type="button" class="btn-download" id="btnDownload">CSVダウンロード</button>
+        </div>
+        
+        <!-- ヘッダー行 -->
+        <div class="record-header">
+            <div class="time-col">開始</div>
+            <div class="time-col">終了</div>
+            <div class="task-col">タスク内容</div>
+            <div class="action-col">操作</div>
+        </div>
+        
+        <!-- 記録リスト本体 -->
+        <div id="recordList">
+            <!-- JavaScriptで動的に行が追加されます -->
+        </div>
+    </div>
+
+    <!-- 行のテンプレート: JavaScriptからはこの構造をクローンして利用します -->
+    <template id="row-template">
+        <div class="record-row">
+            <div class="time-col">
+                <input type="time" class="input-start">
+                <button type="button" class="btn-current-time btn-set-start">現在</button>
+            </div>
+            <div class="time-col">
+                <input type="time" class="input-end">
+                <button type="button" class="btn-current-time btn-set-end">現在</button>
+            </div>
+            <div class="task-col">
+                <textarea class="input-task" placeholder="タスクを入力" rows="1"></textarea>
+                <button type="button" class="btn-rest btn-set-rest">休憩</button>
+            </div>
+            <div class="action-col">
+                <button type="button" class="btn-delete btn-delete-row">削除</button>
+            </div>
+        </div>
+    </template>
+
+    <script src="script.js"></script>
+</body>
+</html>

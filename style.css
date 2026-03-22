@@ -1,0 +1,159 @@
+body {
+    font-family: sans-serif;
+    max-width: 800px; /* 幅を少し広げました */
+    margin: 0 auto;
+    padding: 20px;
+    background-color: #f7f9fc; /* 少し背景色をつけてアプリっぽく */
+}
+
+h1 {
+    color: #333;
+    text-align: center;
+}
+
+.tracker-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    padding: 20px;
+}
+
+/* ヘッダーのスタイル */
+.record-header {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    font-weight: bold;
+    color: #555;
+    border-bottom: 2px solid #eee;
+    margin-bottom: 10px;
+}
+
+/* 各行のスタイル */
+.record-row {
+    display: flex;
+    gap: 10px;
+    padding: 10px;
+    margin-bottom: 5px;
+    align-items: flex-start; /* 高さ拡張時に上揃えにする */
+    border-radius: 4px;
+    background-color: #fff;
+    border: 1px solid #eee;
+    transition: background-color 0.2s;
+}
+
+.record-row:hover {
+    background-color: #f8f9fa;
+}
+
+/* 休憩時のスタイル */
+.record-row.rest {
+    background-color: #f0f9f0;
+    border-color: #d4edda;
+}
+
+/* 各列の幅とスタイル */
+.time-col {
+    width: 160px; /* 横幅を広げて内容が確実に見えるように調整 */
+    display: flex;
+    align-items: flex-start;
+    padding-top: 5px; /* 時刻入力とボタンの位置調整 */
+    gap: 5px;
+}
+
+.task-col {
+    flex-grow: 1;
+    display: flex;
+    align-items: flex-start;
+    gap: 5px;
+}
+
+.action-col {
+    width: 60px;
+    display: flex;
+    justify-content: center;
+}
+
+input[type="time"], input[type="text"], textarea.input-task {
+    padding: 8px;
+    font-size: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    width: 100%;
+    box-sizing: border-box; /* パディングを含めたサイズ計算 */
+}
+
+textarea.input-task {
+    resize: none;            /* 手動リサイズ無効 */
+    overflow-y: hidden;      /* スクロールバー非表示（自動リサイズのため） */
+    line-height: 1.5;
+    min-height: 38px;        /* input[type="text"]と高さを合わせる */
+    font-family: inherit;    /* bodyのフォントを継承 */
+}
+
+input[type="time"] {
+    width: 95px;
+}
+
+/* ボタンのスタイル */
+button {
+    cursor: pointer;
+    padding: 5px 8px;
+    font-size: 12px;
+    background-color: #e9ecef;
+    border: 1px solid #ced4da;
+    border-radius: 4px;
+    color: #495057;
+}
+
+button:hover {
+    background-color: #dee2e6;
+}
+
+.btn-current-time {
+    white-space: nowrap;
+}
+
+.btn-rest {
+    white-space: nowrap;
+    background-color: #e2e3e5;
+}
+
+.btn-delete {
+    background-color: #ffeeba;
+    color: #856404;
+    border-color: #ffeeba;
+}
+
+.btn-delete:hover {
+    background-color: #ffdf7e;
+}
+
+/* 最後の空行（入力用）の特別なスタイル */
+.record-row.new-row {
+    border: 1px dashed #ccc;
+    background-color: #fafafa;
+}
+
+/* アクションエリア（ダウンロードボタンなど） */
+.actions-area {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 15px;
+}
+
+.btn-download {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    font-weight: bold;
+}
+
+.btn-download:hover {
+    background-color: #45a049;
+}
